@@ -97,6 +97,7 @@ const LoginUser = ({state}) => {
               onInput={(c) => {setEmail(c.target.value)}}
               id="email"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               className="bg-field border border-line rounded-lg w-full py-3 pr-3 pl-11 text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-colors text-sm"
             />
