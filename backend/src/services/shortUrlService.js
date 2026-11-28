@@ -27,7 +27,8 @@ export const createShortUrlWithUserService = async (url, userId, slug = null, ba
 
     const full_short_url = baseUrl + shortUrl
 
-    const publicUrl = await shortenWithIsGd(full_short_url);
+    // is.gd generates its own slug, so custom slugs must keep our own URL
+    const publicUrl = slug ? null : await shortenWithIsGd(full_short_url);
 
     await saveShortUrlDao(url, shortUrl, full_short_url, userId, publicUrl);
 
