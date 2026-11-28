@@ -125,6 +125,37 @@ const LoginUser = ({state}) => {
               placeholder="Enter your password"
               className="bg-field border border-line rounded-lg w-full py-3 pr-11 pl-11 text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-colors text-sm"
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              title={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted/70 transition-colors hover:text-ink focus:outline-none focus-visible:text-accent-strong"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-4"
+                aria-hidden="true"
+              >
+                {showPassword ? (
+                  <>
+                    <path d="M4 4l16 16" />
+                    <path d="M9.6 6.8A9.6 9.6 0 0 1 12 6.5c6 0 9.5 5.5 9.5 5.5a16 16 0 0 1-2.4 3.1M6.3 8.3A16 16 0 0 0 2.5 12s3.5 5.5 9.5 5.5c1 0 1.9-.2 2.8-.5" />
+                    <path d="M10 10a2.5 2.5 0 0 0 3.5 3.5" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5-9.5-5.5-9.5-5.5Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </>
+                )}
+              </svg>
+            </button>
           </div>
         </div>
       </div>
