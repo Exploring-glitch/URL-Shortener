@@ -19,16 +19,19 @@ export const createShortUrlWithoutUserService = async (url, baseUrl) => { //take
 
 
 export const createShortUrlWithUserService = async (url, userId, slug = null, baseUrl) => {
-    const shortUrl = slug || generateNanoid(7); //if slug exists then slug or else call the  generateNanoid func
+    const hasCustomSlug = Boolean(slug);
+    const shortUrl = hasCustomSlug ? slug : generateNanoid(7); //if slug exists then slug or else call the  generateNanoid func
     if (!shortUrl) throw new Error("Short URL not generated")
 
-    const exists = await checkCustomUrlDao(slug)
-    if (exists) { throw new Error("This custom Url already exists") }
+    if (hasCustomSlug) {
+        const exists = await checkCustomUrlDao(slug)
+        if (exists) { throw new Error("This custom Url already exists") }
+    }
 
     const full_short_url = baseUrl + shortUrl
 
     // is.gd generates its own slug, so custom slugs must keep our own URL
-    const publicUrl = slug ? null : await shortenWithIsGd(full_short_url);
+    const publicUrl = hasCustomSlug ? null : await shortenWithIsGd(full_short_url);
 
     await saveShortUrlDao(url, shortUrl, full_short_url, userId, publicUrl);
 
