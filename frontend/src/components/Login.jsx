@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { login_User } from '../api/userApi';
-import {useDispatch, useSelector} from 'react-redux'; //redux
+import { useDispatch } from 'react-redux'; //redux
 import { login } from '../store/slice/authSlice';
 import { useNavigate } from '@tanstack/react-router';
 
@@ -14,10 +14,8 @@ const LoginUser = ({state}) => {
 
   const navigate = useNavigate(); //tanstack
   const dispatch = useDispatch(); //redux
-  const auth = useSelector((state) => state.auth) 
-  console.log(auth);
 
-  
+
 
   const handleSubmit = async (event) => {
     event?.preventDefault();
