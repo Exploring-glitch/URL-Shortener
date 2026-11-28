@@ -84,8 +84,9 @@ const UrlForm = () => {
               value={customSlug}
               onChange={(c) => setCustomSlug(c.target.value)}
               placeholder="your-custom-slug"
-              className='w-full p-2.5 mt-2 rounded-md border border-line bg-field text-ink placeholder:text-muted/70 focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent mb-4 text-sm'
+              className='w-full p-2.5 mt-2 rounded-md border border-line bg-field text-ink placeholder:text-muted/70 focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent text-sm'
             />
+            <p className="mt-1 mb-4 text-xs text-muted/70">5-30 letters, numbers, or underscores.</p>
           </div>
         </div>
       )}
