@@ -18,7 +18,8 @@ export const createShortUrlWithoutUserService = async (url, baseUrl) => { //take
 
 
 
-export const createShortUrlWithUserService = async (url, userId, slug = null, baseUrl) => {
+export const createShortUrlWithUserService = async (url, userId, rawSlug = null, baseUrl) => {
+    const slug = rawSlug?.trim() || null;
     const hasCustomSlug = Boolean(slug);
     const shortUrl = hasCustomSlug ? slug : generateNanoid(7); //if slug exists then slug or else call the  generateNanoid func
     if (!shortUrl) throw new Error("Short URL not generated")
