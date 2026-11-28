@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import SignupUser from '../components/Signup'
 import LoginUser from '../components/Login'
@@ -43,7 +43,16 @@ const UserAuthPage = () => {
   const { mode } = useSearch({ from: '/auth' })
   const navigate = useNavigate({ from: '/auth' })
   const cardRef = useRef(null)
+  const didMount = useRef(false)
   const login = mode !== 'signup'
+
+  useEffect(() => {
+    if (!didMount.current) {
+      didMount.current = true
+      return
+    }
+    cardRef.current?.querySelector('input')?.focus()
+  }, [mode])
 
   const switchMode = (showLogin) => {
     navigate({
