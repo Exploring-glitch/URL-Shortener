@@ -16,7 +16,8 @@ const SignupUser = ({ state }) => {
     const dispatch = useDispatch();
 
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (event) => {
+        event?.preventDefault();
         if(!name || !password || !email){
             setError("Missing credentials!");
             return
@@ -43,7 +44,7 @@ const SignupUser = ({ state }) => {
     }
 
     return (
-        <div>
+        <form onSubmit={handleSubmit}>
             <div className="mb-7">
                 <span className="mb-4 grid size-11 place-items-center rounded-xl border border-line bg-field text-accent-strong">
                     <svg
@@ -155,7 +156,7 @@ const SignupUser = ({ state }) => {
             </div>
 
             <button
-                onClick={handleSubmit}
+                type="submit"
                 disabled={loading}
                 className="mt-7 w-full rounded-lg bg-gradient-to-r from-accent to-accent-strong py-3 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100"
             >
@@ -174,7 +175,7 @@ const SignupUser = ({ state }) => {
                     <span onClick={() => state(true)} className="cursor-pointer font-medium text-accent-strong underline underline-offset-4 transition-colors hover:text-ink">Sign In</span>
                 </p>
             </div>
-        </div>
+        </form>
     )
 }
 
