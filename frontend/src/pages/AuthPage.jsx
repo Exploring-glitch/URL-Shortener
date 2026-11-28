@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import SignupUser from '../components/Signup'
 import LoginUser from '../components/Login'
 
@@ -39,7 +40,17 @@ const features = [
 ]
 
 const UserAuthPage = () => {
-  const [login, setLogin] = useState(true);
+  const { mode } = useSearch({ from: '/auth' })
+  const navigate = useNavigate({ from: '/auth' })
+  const login = mode !== 'signup'
+
+  const switchMode = (showLogin) => {
+    navigate({
+      to: '/auth',
+      search: { mode: showLogin ? 'login' : 'signup' },
+    })
+  }
+
   return (
     <div className="min-h-screen bg-page text-ink">
       <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col lg:flex-row">
@@ -122,7 +133,7 @@ const UserAuthPage = () => {
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-strong/70 to-transparent"
             />
-            {login ? <LoginUser state={setLogin} /> : <SignupUser state={setLogin} />}
+            {login ? <LoginUser state={switchMode} /> : <SignupUser state={switchMode} />}
           </div>
 
           <p className="mx-auto mt-6 text-center text-xs text-muted/70">Simple links. No noise.</p>
