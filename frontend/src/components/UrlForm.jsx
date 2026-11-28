@@ -29,6 +29,7 @@ const UrlForm = () => {
 
       setError(null);
       setUrl("")
+      setCustomSlug("") //so the same slug is not reused for the next URL
 
     } catch (e) {
       setError(e.message)
