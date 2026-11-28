@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import SignupUser from '../components/Signup'
 import LoginUser from '../components/Login'
@@ -42,6 +42,7 @@ const features = [
 const UserAuthPage = () => {
   const { mode } = useSearch({ from: '/auth' })
   const navigate = useNavigate({ from: '/auth' })
+  const cardRef = useRef(null)
   const login = mode !== 'signup'
 
   const switchMode = (showLogin) => {
@@ -128,7 +129,7 @@ const UserAuthPage = () => {
             </div>
           </div>
 
-          <div className="auth-rise relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-[0_24px_70px_-36px_rgba(0,0,0,0.85)] sm:p-8">
+          <div ref={cardRef} className="auth-rise relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-line bg-surface p-6 shadow-[0_24px_70px_-36px_rgba(0,0,0,0.85)] sm:p-8">
             <div
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-strong/70 to-transparent"
